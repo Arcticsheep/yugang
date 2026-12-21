@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>鱼缸 · DSH 管家</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 16c4-6 12-7 18-2 2 1.6 4 2 6 2-2 0-4 .4-6 2-6 5-14 4-18-2Z"/>
+          <path d="M4 16c1.6 2 4 3.4 7 4"/>
+          <circle cx="21" cy="14.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <strong>鱼缸</strong>
+        <span>DSH 管家</span>
+      </div>
+    </div>
+    <div class="top-right">
+      <span id="powerPill" class="pill"><i class="dot"></i><span id="powerPillText">读取中</span></span>
+      <button id="powerBtn" class="btn-power" type="button" disabled>打烊</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">现在</p>
+      <h1 id="statusLine">正在读取…</h1>
+      <p id="subLine" class="muted"></p>
+    </section>
+
+    <section id="banners" class="banners" aria-live="polite"></section>
+
+    <div class="grid">
+      <div class="col-main">
+        <section class="card">
+          <div class="card-head">
+            <h2>今天</h2>
+            <span id="todayMeta" class="muted small"></span>
+          </div>
+          <div id="timeline" class="timeline"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>鱼缸</h2>
+            <span class="muted small">点开关或规则，改完即生效</span>
+          </div>
+          <div id="plugins" class="plugins"></div>
+        </section>
+      </div>
+
+      <aside class="col-side">
+        <section class="card">
+          <div class="card-head">
+            <h2>记忆</h2>
+            <span class="muted small">搜一句话</span>
+          </div>
+          <form id="searchForm" class="search">
+            <input id="searchInput" type="search" placeholder="比如：DSH 插件、贴吧、体检…" autocomplete="off">
+            <button type="submit">搜</button>
+          </form>
+          <div id="searchResults" class="search-results"></div>
+
+          <div class="divider"></div>
+          <div class="card-head compact">
+            <h3>待办</h3>
+            <span id="taskCount" class="muted small"></span>
+          </div>
+          <form id="taskForm" class="task-form">
+            <input id="taskInput" type="text" placeholder="记一件待办…" autocomplete="off">
+            <input id="taskDue" type="datetime-local" aria-label="截止时间">
+            <button type="submit">加</button>
+          </form>
+          <ul id="tasks" class="tasks"></ul>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>规则</h2>
+            <span class="muted small">先选节奏，再细调</span>
+          </div>
+          <div id="presets" class="segmented" role="group" aria-label="节奏"></div>
+          <div class="rule-row">
+            <label for="quietStart">安静时段</label>
+            <div class="time-range">
+              <input id="quietStart" type="time">
+              <span class="muted">到</span>
+              <input id="quietEnd" type="time">
+            </div>
+          </div>
+          <div class="rule-row">
+            <label for="maxInterrupts">每天最多打扰</label>
+            <div class="slider-wrap">
+              <input id="maxInterrupts" type="range" min="0" max="8" step="1">
+              <output id="maxOut">3 次</output>
+            </div>
+          </div>
+          <p class="hint">全局节奏存在鱼缸里；每条鱼自己的细节，点它右边的「规则」。</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>最近动作</h2>
+            <span class="muted small">审计</span>
+          </div>
+          <ul id="audit" class="audit"></ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<dialog id="rulesDialog" class="dialog">
+  <form method="dialog" class="dialog-inner" id="rulesForm">
+    <header class="dialog-head">
+      <div>
+        <p class="eyebrow">规则</p>
+        <h2 id="dialogTitle">插件</h2>
+      </div>
+      <button type="button" class="icon-btn" id="dialogClose" aria-label="关闭">×</button>
+    </header>
+    <div id="rulesFields" class="fields"></div>
+    <footer class="dialog-foot">
+      <span id="dialogNote" class="muted small"></span>
+      <div class="dialog-actions">
+        <button type="button" class="btn-ghost" id="dialogCancel">取消</button>
+        <button type="submit" class="btn-primary">保存</button>
+      </div>
+    </footer>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/app.js"></script>
+</body>
+</html>
